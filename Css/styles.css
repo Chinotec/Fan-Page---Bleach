@@ -1,0 +1,453 @@
+html {
+  scroll-behavior: smooth;
+  /* para que el scroll sea suave */
+}
+
+* {
+  box-sizing: border-box;
+  /* para que el padding y el border no afecten al tamaño del elemento */
+}
+
+body {
+  background-color: #0a0c10;
+  /* Color de fondo oscuro */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  /* fuente sans-serif */
+  color: #ffffff;
+  /* color de texto blanco */
+}
+
+h1 {
+  margin: 0;
+  /* quitar margen */
+}
+
+.site_header {
+  position: sticky;
+  /* sticky header sticky deja la pagina en su lugar */
+  top: 0;
+  /* top 0 para que se quede en la parte superior */
+  border-bottom: #0a0c10 1px solid;
+  /* borde inferior del header */
+  z-index: 50;
+  /* z-index para que el header este por encima de otros elementos */
+  backdrop-filter: blur(4px);
+  /* efecto de desenfoque */
+}
+
+.contenedor_nav_wrap {
+  display: flex;
+  /* display flex para que los elementos se muestren en fila */
+  align-items: center;
+  /* alinear los elementos al centro verticalmente */
+  justify-content: space-between;
+  /* separar los elementos */
+  padding: 20px;
+  /* padding */
+  box-sizing: border-box;
+  /* box-sizing border-box para que el padding no afecte al tamaño del elemento */
+}
+
+.contenedor_main_nav ul {
+  list-style: none;
+  /* quitar los puntos de la lista */
+  margin: 0;
+  /* quitar el margen */
+  padding: 0;
+  /* quitar el padding */
+  display: flex;
+  /* display flex para que los elementos se muestren en fila */
+  gap: 16px;
+
+  /* espacio entre los elementos */
+  & :hover {
+    cursor: pointer;
+    /* cambiar el cursor al paszar por encima */
+    transform: scale(1.05);
+    /* aumentar tamaño al hacer hover */
+  }
+}
+
+.nav_link {
+  color: white;
+  /* color de texto blanco */
+  font-weight: 500;
+  /* negrita */
+  text-decoration: none;
+  /* quitar subrayado */
+  padding: 8px 12px;
+  /* padding */
+  border-radius: 999px;
+  /* borde redondeado */
+  border-width: 1px;
+  /* borde de 1px */
+  border-style: solid;
+  /* borde solido */
+  border-color: transparent;
+
+  /* borde transparente */
+  &:hover {
+    background-color: #ff81;
+    /* color de fondo naranja al hacer hover */
+    color: rgb(255, 141, 66);
+    /* color de texto blanco al hacer hover */
+    border-color: rgb(252, 125, 41);
+    /* borde naranja al hacer hover */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* sombra al hacer hover */
+    transform: scale(1.05);
+    /* aumentar tamaño al hacer hover */
+    transition: all 0.3s ease;
+    /* transicion suave */
+
+  }
+}
+
+.brand {
+  text-decoration: none;
+  /* quitar subrayado */
+  display: grid;
+  /* display grid para que los elementos se muestren en columna */
+  line-height: 1;
+  /* altura de linea 1 */
+  font-size: 24px;
+  /* tamaño de fuente 24px */
+  font-weight: 900;
+  /* negrita */
+  color: #ff8d42;
+  /* color de texto naranja */
+  transition: all 0.3s ease;
+
+  /* transicion suave */
+  &:hover {
+    transform: scale(1.05);
+    /* aumentar tamaño al hacer hover */
+    color: #ff9858;
+    /* cambiar color al hacer hover */
+  }
+}
+
+.brand_sub {
+  font-size: 14px;
+  /* tamaño de fuente 14px */
+  color: #fbcbad;
+  /* color de texto naranja claro */
+  text-align: center;
+  /* centrar texto */
+  font-weight: 600;
+  /* negrita */
+  margin-top: -2px;
+  /* margen superior de -2px */
+  opacity: 0.8;
+  /* opacidad de 0.8 */
+}
+
+.header_accent {
+  height: 2px;
+  background:
+    linear-gradient(90deg, transparent, #ff7213, transparent);
+  animation: sweep 4s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0% {
+    opacity: .25;
+    transform: translateX(-40%);
+  }
+
+  50% {
+    opacity: .8;
+    transform: translateX(40%);
+  }
+
+  100% {
+    opacity: .25;
+    transform: translateX(-40%);
+  }
+}
+
+.contenedor_titulo {
+  text-shadow: 0px 0px 5px #ffa56b;
+  /* sombra de texto */
+  margin: 0px 50px 10px;
+  /* margen */
+  font-size: 36px;
+  /* tamaño de fuente */
+}
+
+.contenedor_principal_grid {
+  background-color: transparent;
+  /* fondo transparente */
+  border-radius: 10px;
+  /* borde redondeado */
+  box-shadow: 0 1px 5px rgba(252, 125, 42);
+  /* sombra */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  /* fuente sans-serif */
+  font-size: 18px;
+  width: min(100%, 1200px);
+  /* ocupa 100% hasta un máximo cómodo */
+  margin: 0 auto;
+  /* centrar contenedor */
+  padding: clamp(12px, 2vw, 24px);
+  /* padding */
+}
+
+img {
+  display: block;
+  /* para que la imagen sea un bloque */
+  margin: 0 auto;
+  /* centrar imagen */
+  max-width: 100%;
+  /* para que la imagen no exceda el ancho del contenedor */
+  height: auto;
+  /* para que la imagen mantenga su proporción */
+  border-radius: 12px;
+  /* para que la imagen tenga bordes redondeados */
+}
+
+/**************** Grid de personajes ***************/
+.contenedor_titulo_personaje {
+  text-shadow: 0px 0px 5px #ffa56b;
+  /* sombra de texto */
+  margin: 0px 60px 10px;
+  /* margen */
+  font-size: 36px;
+  /* tamaño de fuente */
+  flex-wrap: wrap;
+  /* para que los elementos se ajusten al contenedor */
+}
+
+.grid_contenedor_personajes {
+  display: grid; 
+  /* display grid para que los elementos se muestren en columna */
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  /* columnas de tamaño mínimo 180px y máximo 1fr */
+  margin: 50px;
+  /* margen */
+  padding: 20px;
+  /* padding */
+  gap: 20px;
+  /* espacio entre los elementos */
+  justify-items: center;
+  /* centrar elementos */
+  margin-top: 0px;
+}
+.personaje {
+  background-color: #1a1c20;
+  /* fondo oscuro */
+  border-radius: 10px;
+  /* borde redondeado */
+  box-shadow: 0 1px 8px rgba(252, 125, 42, 0.3);
+  /* sombra */
+  overflow: hidden;
+  /* para que la imagen no sobresalga del contenedor */
+  text-align: center;
+  /* centrar texto */
+  transition: transform .18s ease, box-shadow .18s ease;
+  /* transicion suave */
+  flex-wrap: wrap;
+  /* para que los elementos se ajusten al contenedor */
+  &:hover {
+    transform: translateY(-4px);
+    /* mover hacia arriba al hacer hover */
+    box-shadow: 0 4px 12px rgba(252, 125, 42);
+    /* sombra al hacer hover */
+  }
+}
+.personaje img {
+  width: 80%;
+  /* para que la imagen ocupe todo el ancho del contenedor */
+  height: 200px;
+  /* altura fija de 200px */
+  object-fit: cover;
+  /* para que la imagen mantenga su proporción y no se distorsione */
+  margin: 20px auto 0;
+  /* centrar imagen */
+  box-shadow: #bbbbbb  1px 2px 3px;
+}
+.personaje h2 {
+  margin: 10px 0;
+  /* margen */
+  font-size: 20px;
+  /* tamaño de fuente */
+  color: #ff8d42;
+  /* color de texto naranja */
+  font-weight: 600;
+  /* negrita */
+}
+.personaje p {
+  margin: 0 0 20px;
+  /* margen */
+  font-size: 16px;
+  /* tamaño de fuente */
+  color: #bbbbbb;
+  /* color de texto gris claro */
+  padding: 0 10px 10px;
+}
+
+/**************** CAPITULOS ***************/
+.contenedor_titulo_capitulos {
+  text-shadow: 0px 0px 5px #ffa56b;
+  /* sombra de texto */
+  margin: 0px 60px 10px;
+  /* margen */
+  font-size: 36px;
+  /* tamaño de fuente */
+}
+.contenedor_videos_capitulos {
+  display: grid; 
+  /* display grid para que los elementos se muestren en columna */
+  grid-template-columns: repeat(2, 1fr);
+  /* 2 columnas de igual tamaño */
+  margin: 50px;
+  /* margen */
+  padding: 20px;
+  gap: 20px;
+  /* espacio entre los elementos */
+  justify-items: center;
+  /* centrar elementos */
+  margin-top: 0px;
+  /* margin-top 0px */
+  flex-wrap: wrap;
+  /* para que los elementos se ajusten al contenedor */
+}
+.video_selector{
+  background-color: #1a1c20;
+  /* fondo oscuro */
+  border-radius: 10px;
+  /* borde redondeado */
+  box-shadow: 0 1px 8px rgba(252, 125, 42, 0.3);
+  /* sombra */
+  overflow: hidden;
+  /* para que la imagen no sobresalga del contenedor */
+  text-align: center;
+  /* centrar texto */
+  transition: transform .18s ease, box-shadow .18s ease;
+  /* transicion suave */
+  &:hover {
+    transform: translateY(-4px);
+    /* mover hacia arriba al hacer hover */
+    box-shadow: 0 4px 12px rgba(252, 125, 42);
+    /* sombra al hacer hover */
+  }
+}
+.nombre h2 {
+  margin: 10px 0;
+  /* margen */
+  font-size: 20px;
+  /* tamaño de fuente */
+  color: #ff8d42;
+  /* color de texto naranja */
+  font-weight: 600;
+  /* negrita */
+}
+@media (max-width: 600px) {
+  .contenedor_nav_wrap {
+    flex-direction: column;
+    /* cambiar a columna en pantallas pequeñas */
+    align-items: flex-start;
+    /* alinear al inicio */
+    gap: 10px;
+    /* espacio entre los elementos */
+  }
+
+  .contenedor_main_nav ul {
+    flex-direction: column;
+    /* cambiar a columna en pantallas pequeñas */
+    width: 100%;
+    /* ocupar todo el ancho */
+    gap: 10px;
+    /* espacio entre los elementos */
+  }
+
+  .contenedor_titulo {
+    font-size: 28px;
+    /* tamaño de fuente más pequeño */
+    margin: 0px 20px 10px;
+    /* margen más pequeño */
+  }
+
+  .grid_contenedor_personajes {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    /* columnas de tamaño mínimo 140px y máximo 1fr en pantallas pequeñas */
+    margin: 20px;
+    /* margen más pequeño */
+    padding: 10px;
+    /* padding más pequeño */
+    gap: 15px;
+    /* espacio entre los elementos más pequeño */
+  }
+
+  .personaje img {
+    height: 150px;
+    /* altura fija de 150px en pantallas pequeñas */
+  }
+
+  .contenedor_titulo_personaje {
+    font-size: 28px;
+    /* tamaño de fuente más pequeño */
+    margin: 0px 20px 10px;
+    /* margen más pequeño */
+  }
+
+  .contenedor_titulo_capitulos {
+    font-size: 28px;
+    /* tamaño de fuente más pequeño */
+    margin: 0px 20px 10px;
+    /* margen más pequeño */
+  }
+}
+@media (max-width: 500px) {
+  .contenedor_videos_capitulos {
+    grid-template-columns: 1fr;
+    /* 1 columna de igual tamaño en pantallas muy pequeñas */
+    margin: 20px;
+    /* margen más pequeño */
+    padding: 10px;
+    /* padding más pequeño */
+    gap: 15px;
+    /* espacio entre los elementos más pequeño */
+  }
+}
+
+@media (max-width: 350px) {
+  .contenedor_nav_wrap {
+    padding: 10px;
+    /* padding más pequeño */
+
+  }
+
+  .brand {
+    font-size: 20px;
+    /* tamaño de fuente más pequeño */
+  }
+
+  .brand_sub {
+    font-size: 12px;
+    /* tamaño de fuente más pequeño */
+  }
+
+  .nav_link {
+    font-size: 14px;
+    /* tamaño de fuente más pequeño */
+    padding: 6px 8px;
+    /* padding más pequeño */
+  }
+}
+.site_footer {
+  background-color: #1a1c20;
+  /* fondo oscuro */
+  color: #bbbbbb;
+  /* color de texto gris claro */
+  text-align: center;
+  /* centrar texto */
+  padding: 10px;
+  /* padding */
+  font-size: 10px;
+  /* tamaño de fuente */
+  box-shadow: 0 -1px 5px rgba(252, 125, 42, 0.3);
+  /* sombra */
+  margin-top: 10px;
+}
+
